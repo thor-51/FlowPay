@@ -1,6 +1,6 @@
-# Real-Time Transaction Processing System
+# FlowPay: Real-Time Transaction Processing System
 
-[![CI](https://github.com/thor-51/transaction-processing-system/actions/workflows/ci.yml/badge.svg)](https://github.com/thor-51/transaction-processing-system/actions/workflows/ci.yml)
+[![CI](https://github.com/thor-51/FlowPay/actions/workflows/ci.yml/badge.svg)](https://github.com/thor-51/FlowPay/actions/workflows/ci.yml)
 
 A production-style, event-driven payment transfer platform built with Java 21 and Spring Boot 3. Transfers are accepted synchronously through a REST API, published to Kafka, and processed asynchronously by a consumer that debits the source account and credits the destination — with Redis-backed idempotency, exponential-backoff retry, dead-lettering, Prometheus/Grafana observability, and structured JSON logging ready for ELK ingestion.
 
@@ -22,7 +22,6 @@ A production-style, event-driven payment transfer platform built with Java 21 an
 12. [Retry & Dead-Lettering](#retry--dead-lettering)
 13. [Load & Benchmarking](#load--benchmarking)
 14. [New Relic Integration](#new-relic-integration)
-15. [Resume Bullet Suggestions](#resume-bullet-suggestions)
 
 ---
 
@@ -186,7 +185,7 @@ stateDiagram-v2
 ## Folder Structure
 
 ```
-transaction-processing-system/
+FlowPay/
 ├── pom.xml                         # Maven build + dependency management
 ├── Dockerfile                      # Multi-stage build (Maven → JRE)
 ├── docker-compose.yml              # Full local stack
@@ -373,8 +372,8 @@ curl http://localhost:8080/api/v1/admin/metrics/summary \
 ### 1. Clone and configure
 
 ```bash
-git clone https://github.com/your-username/transaction-processing-system.git
-cd transaction-processing-system
+git clone https://github.com/thor-51/FlowPay.git
+cd FlowPay
 cp .env.example .env           # review and adjust if needed
 ```
 
